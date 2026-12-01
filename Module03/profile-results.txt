@@ -1,0 +1,16 @@
+SQLite CLI: 3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)
+
+QUERY PLAN
+|--SCAN ol
+|--SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+|--USE TEMP B-TREE FOR GROUP BY
+|--USE TEMP B-TREE FOR count(DISTINCT)
+`--USE TEMP B-TREE FOR ORDER BY
+  city     customers   revenue
+---------  ---------  ----------
+Bielefeld        500  11242176.0
+Gütersloh        500   8422344.0
+Münster          500   5493504.0
+Paderborn        500   2815656.0

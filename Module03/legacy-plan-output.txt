@@ -1,0 +1,37 @@
+SQLite CLI: 3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)
+
+          case_name
+-----------------------------
+Baseline: technician equality
+QUERY PLAN
+`--SCAN maint_job
+           case_name
+-------------------------------
+Baseline: machine name equality
+QUERY PLAN
+`--SCAN machine
+           case_name
+-------------------------------
+Baseline: leading-wildcard LIKE
+QUERY PLAN
+`--SCAN maint_job
+              case_name
+-------------------------------------
+With ix_job_tech: technician equality
+QUERY PLAN
+`--SEARCH maint_job USING INDEX ix_job_tech (technician=?)
+               case_name
+---------------------------------------
+With ix_job_tech: machine name equality
+QUERY PLAN
+`--SCAN machine
+               case_name
+---------------------------------------
+With ix_job_tech: leading-wildcard LIKE
+QUERY PLAN
+`--SCAN maint_job
+                  case_name
+---------------------------------------------
+With ix_job_tech: function-wrapped technician
+QUERY PLAN
+`--SCAN maint_job

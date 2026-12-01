@@ -9,6 +9,7 @@ Portfolio work for learning relational databases, SQL, and local-first data appl
   - [Task solutions and evidence](Module01/README.md#task-1)
   - [Reflection](Reflections/ref01.md)
 - [Module 2](Module02/README.md)
+- [Module 3 — LLM-Assisted SQL and Query Profiling](Module03/README.md)
 - [Module 4](Module04/)
 - [Module 5](Module05/)
 - [Module 6a](Module06a/)

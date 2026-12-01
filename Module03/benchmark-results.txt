@@ -1,0 +1,49 @@
+SQLite runtime: 3.50.4
+Dashboard without indexes (3 runs, median 122.938 ms)
+  runs_ms: 122.938, 128.260, 119.262
+  plan: SCAN ol
+  plan: SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+  plan: SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  plan: SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+  plan: USE TEMP B-TREE FOR GROUP BY
+  plan: USE TEMP B-TREE FOR count(DISTINCT)
+  plan: USE TEMP B-TREE FOR ORDER BY
+Single-day lookup before date index (5 batches x 500; median 2.1512 ms/execution)
+  batch_ms: 2.8454, 2.2137, 2.1206, 2.1461, 2.1512
+  plan: SCAN o
+  plan: SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+Dashboard with ix_orders_ordered_on (3 runs, median 108.294 ms)
+  runs_ms: 108.294, 106.389, 114.249
+  plan: SCAN ol
+  plan: SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+  plan: SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  plan: SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+  plan: USE TEMP B-TREE FOR GROUP BY
+  plan: USE TEMP B-TREE FOR count(DISTINCT)
+  plan: USE TEMP B-TREE FOR ORDER BY
+Single-day lookup after date index (5 batches x 500; median 0.1369 ms/execution)
+  batch_ms: 0.1369, 0.1220, 0.1429, 0.1290, 0.1570
+  plan: SEARCH o USING INDEX ix_orders_ordered_on (ordered_on=?)
+  plan: SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+Dashboard with ix_orderline_order (3 runs, median 1150.882 ms)
+  runs_ms: 1150.882, 1271.186, 998.101
+  plan: SEARCH o USING INDEX ix_orders_ordered_on (ordered_on>? AND ordered_on<?)
+  plan: SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  plan: SEARCH ol USING INDEX ix_orderline_order (order_id=?)
+  plan: SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+  plan: USE TEMP B-TREE FOR GROUP BY
+  plan: USE TEMP B-TREE FOR count(DISTINCT)
+  plan: USE TEMP B-TREE FOR ORDER BY
+Dashboard with ix_orderline_product (3 runs, median 1092.958 ms)
+  runs_ms: 1031.457, 1101.034, 1092.958
+  plan: SEARCH o USING INDEX ix_orders_ordered_on (ordered_on>? AND ordered_on<?)
+  plan: SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  plan: SEARCH ol USING INDEX ix_orderline_order (order_id=?)
+  plan: SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+  plan: USE TEMP B-TREE FOR GROUP BY
+  plan: USE TEMP B-TREE FOR count(DISTINCT)
+  plan: USE TEMP B-TREE FOR ORDER BY
+Product-filter query with ix_orderline_product
+  plan: SEARCH order_line USING COVERING INDEX ix_orderline_product (product_id=?)
+Function-wrapped date with ix_orders_ordered_on
+  plan: SCAN orders USING COVERING INDEX ix_orders_ordered_on
