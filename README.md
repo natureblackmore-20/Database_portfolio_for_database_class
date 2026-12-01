@@ -11,7 +11,7 @@ Portfolio work for learning relational databases, SQL, and local-first data appl
 - [Module 2](Module02/README.md)
 - [Module 3 — LLM-Assisted SQL and Query Profiling](Module03/README.md)
 - [Module 4 — Data Integrity and Edge Triggers](Module04/README.md)
-- [Module 5](Module05/)
+- [Module 5 — Normalization and Denormalization](Module05/README.md)
 - [Module 6a](Module06a/)
 - [Hardware notes](Hardware/README.md)
 - [Pre-study](PreStudy/README.md)

@@ -1,0 +1,6 @@
+DuckDB runtime: 2.0.0
+Matching report groups: 350
+normalized plan: operators=['HASH_JOIN', 'HASH_GROUP_BY', 'SEQ_SCAN']; scanned_tables=['job', 'job_part', 'machine', 'part']
+denormalized plan: operators=['HASH_GROUP_BY', 'SEQ_SCAN']; scanned_tables=['report_jobpart']
+normalized warm runs_ms=[12.279, 10.698, 10.025] median_ms=10.698
+denormalized warm runs_ms=[6.742, 7.436, 7.117] median_ms=7.117

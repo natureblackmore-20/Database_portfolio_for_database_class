@@ -1,0 +1,7 @@
+flat_jobpart|200000
+job|20000
+machine|50
+part|10
+job_part|200000
+report_jobpart|200000
+foreign_key_violations|0

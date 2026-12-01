@@ -1,0 +1,6 @@
+        check_name          result_rows  total_cost
+--------------------------  -----------  ----------
+normalized result groups           3500    722610.0
+denormalized result groups         3500    722610.0
+normalized-only groups                0
+denormalized-only groups              0

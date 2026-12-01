@@ -1,0 +1,11 @@
+Normalized site rows touched: 1
+Denormalized report rows touched: 4000
+Normalized tables bytes: 4071424
+Normalized primary/unique index bytes: 4096000
+Normalized total bytes: 8167424
+Report table bytes: 11091968
+Report index bytes: 2990080
+Report total bytes: 14082048
+Flat table bytes: 11890688
+Flat index bytes: 2990080
+Database file bytes: 40939520

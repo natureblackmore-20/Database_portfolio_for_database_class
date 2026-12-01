@@ -1,0 +1,5 @@
+Update anomaly: changed rows=1
+Conflicting site values for one machine after a partial update: ['Bielefeld', 'G\\xfctersloh']
+Unconstrained insert of a part without a job: (None, 'P-0099', 12.0) (accepted by the loose DDL, but it is not a valid job-part fact)
+Normalized part-only insert: [('P-0099', 12.0)]
+Delete anomaly: deleted rows=1; remaining P-0002 facts=0 (its 7.00 price is lost)

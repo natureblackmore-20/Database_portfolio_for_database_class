@@ -1,0 +1,13 @@
+SQLite runtime: 3.50.4
+Matching report groups: 350
+normalized plan:
+  SCAN jp
+  SEARCH j USING INTEGER PRIMARY KEY (rowid=?)
+  SEARCH m USING INDEX sqlite_autoindex_machine_1 (machine_id=?)
+  SEARCH p USING INDEX sqlite_autoindex_part_1 (part_no=?)
+  USE TEMP B-TREE FOR GROUP BY
+denormalized plan:
+  SCAN report_jobpart USING INDEX ix_report_machine
+  USE TEMP B-TREE FOR GROUP BY
+normalized warm runs_ms=[74.451, 90.044, 89.143] median_ms=89.143
+denormalized warm runs_ms=[108.661, 100.86, 91.963] median_ms=100.860
