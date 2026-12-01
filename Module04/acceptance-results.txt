@@ -1,0 +1,21 @@
+New connection foreign_keys=0; orphan child rows accepted=1
+SQLite runtime: 3.50.4
+Unconstrained rows (including stored SQLite types):
+  (1, 'temp_c', 9000.0, 'real')
+  (1, 'temp_c', 'hot', 'text')
+  (2, 'bogus', -500.0, 'real')
+Constrained sample accepted: sensor_id=1, metric=temp_c, value=41.5
+domain upper bound: rejected: CHECK constraint failed: value BETWEEN -273.15 AND 5000
+STRICT REAL type: rejected: cannot store TEXT value in REAL column strict_sample.value
+domain metric: rejected: CHECK constraint failed: metric IN ('temp_c', 'vib_rms', 'spindle_load')
+domain lower bound: rejected: CHECK constraint failed: value BETWEEN -273.15 AND 5000
+primary key: rejected: UNIQUE constraint failed: strict_sample.sensor_id
+Generated column (value, interval_s, energy_j): (41.5, 60, 2490.0)
+CHECK range: rejected: CHECK constraint failed: value >= -273.15 AND value <= 5000
+STRICT REAL type: rejected: cannot store TEXT value in REAL column reading.value
+foreign key: rejected: FOREIGN KEY constraint failed
+UNIQUE machine_id + metric: rejected: UNIQUE constraint failed: sensor.machine_id, sensor.metric
+CHECK metric domain: rejected: CHECK constraint failed: metric IN ('temp_c', 'vib_rms', 'spindle_load')
+CHECK interval_s: rejected: CHECK constraint failed: interval_s > 0
+CHECK with NULL: 1 row accepted because the CHECK expression evaluates to NULL
+NOT NULL (CHECK alone permits NULL): rejected: NOT NULL constraint failed: not_null_check.value

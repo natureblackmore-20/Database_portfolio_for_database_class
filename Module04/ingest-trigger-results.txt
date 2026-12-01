@@ -1,0 +1,19 @@
+First ingest:
+CSV rows=4, inserted/updated=4, reading rows before=0, after=4
+Second identical ingest:
+CSV rows=4, inserted/updated=0, reading rows before=4, after=4
+Trigger exercise:
+Enable FK checks for this CLI connection
+alarm_id  sensor_id          ts           value          reason
+--------  ---------  -------------------  -----  -----------------------
+       2          2  2026-03-01 09:00:00    2.7  vibration over 2.0 mm/s
+audit_id  reading_id  old_value  new_value      changed_at
+--------  ----------  ---------  ---------  -------------------
+       1           5        2.7        1.4  2026-12-01 17:17:30
+Audit immutability:
+UPDATE audit rejected: audit rows are immutable
+DELETE audit rejected: audit rows are immutable
+Final counts:
+readings|5
+alarms|2
+audit|1

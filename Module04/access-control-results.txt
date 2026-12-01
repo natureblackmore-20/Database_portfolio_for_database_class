@@ -1,0 +1,13 @@
+View query and result:
+machine_id  metric   peak  n
+----------  -------  ----  -
+cnc-01      temp_c   42.0  2
+cnc-01      vib_rms   2.7  3
+Connection read-only tests:
+mode=ro health rows: [('cnc-01', 'temp_c', 42.0, 2), ('cnc-01', 'vib_rms', 2.7, 3)]
+URI mode=ro: write rejected: attempt to write a readonly database
+PRAGMA query_only: write rejected: attempt to write a readonly database
+Windows read-only ACL test:
+Read-only SELECT returned 5 reading rows
+Default write-capable connection was blocked by the file ACL
+Error in 2nd command line argument: attempt to write a readonly database

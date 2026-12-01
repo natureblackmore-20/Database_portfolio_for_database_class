@@ -1,0 +1,4 @@
+SQLite runtime: 3.50.4
+Alarm trigger without: median=17.483 ms runs_ms=[16.325, 20.389, 17.483] alarms=[0, 0, 0]
+Alarm trigger with: median=59.622 ms runs_ms=[79.628, 52.545, 59.622] alarms=[10000, 10000, 10000]
+Measured trigger overhead: 241.0%
