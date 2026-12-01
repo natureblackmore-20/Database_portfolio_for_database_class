@@ -1,0 +1,71 @@
+        audit
+----------------------
+Rows and distinct keys
+machine_rows  distinct_machine_names  part_rows  distinct_part_numbers  job_rows
+------------  ----------------------  ---------  ---------------------  --------
+           4                       4          4                      3         4
+                          audit
+---------------------------------------------------------
+Machine-to-job and technician-to-job cardinality evidence
+machine_name  jobs
+------------  ----
+cnc-01           2
+cnc-02           1
+cnc-05           1
+technician  jobs
+----------  ----
+Beier          2
+Klaas          1
+Werther        1
+                       audit
+---------------------------------------------------
+Parts represented by each comma-separated job value
+job_id   parts_used    listed_parts
+------  -------------  ------------
+     1  P-1001,P-1002             2
+     2  P-1003                    1
+     3  P-1001                    1
+     4                            0
+              audit
+---------------------------------
+Defect 1: orphan maintenance jobs
+job_id  machine_name
+------  ------------
+     3  cnc-05
+                  audit
+-----------------------------------------
+Defect 2: duplicated natural part numbers
+part_no  copies
+-------  ------
+P-1003        2
+                     audit
+-----------------------------------------------
+Defect 3a: text comparison unit_price < text 15
+part_no  unit_price
+-------  ----------
+P-1001   12.50
+                      audit
+-------------------------------------------------
+Defect 3b: numeric comparison after explicit cast
+part_no  unit_price
+-------  ----------
+P-1001   12.50
+P-1003   9.90
+P-1003   9.90
+                      audit
+--------------------------------------------------
+Defect 4: installed values with invalid date shape
+machine_name  installed
+------------  ---------
+RANDOM-NAME   unknown
+                           audit
+------------------------------------------------------------
+Defect 5: naive equality join against a comma-separated list
+job_id  parts_used  part_no     description
+------  ----------  -------  -----------------
+     2  P-1003      P-1003   Coolant filter
+     2  P-1003      P-1003   Coolant filter
+     3  P-1001      P-1001   Ball bearing 6203
+                  audit
+-----------------------------------------
+Foreign keys declared on legacy maint_job
