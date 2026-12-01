@@ -1,0 +1,4 @@
+shelve backend=dbm.sqlite3
+shelve set=  30.000s get=   0.234s
+sqlite set=   0.122s get=   1.258s
+verified records: shelve=20000 sqlite=20000

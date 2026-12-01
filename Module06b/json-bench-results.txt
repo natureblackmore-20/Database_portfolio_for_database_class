@@ -1,0 +1,22 @@
+-- JSON path as a scalar (first five rows)
+('cnc-01', 'Siemens')
+('cnc-02', 'Fanuc')
+('molder-07', 'Arburg')
+('device-0004', 'Fanuc')
+('device-0005', 'Arburg')
+-- ->> shorthand as a scalar (first five rows)
+('cnc-01', '4.2')
+('cnc-02', '3.9')
+('molder-07', '8.1')
+('device-0004', '4.4')
+('device-0005', '0.5')
+-- json_each expands an object to rows
+('cnc-01', 'calibrated', '2026-01-10')
+('cnc-01', 'firmware', '4.2')
+('cnc-01', 'vendor', 'Siemens')
+-- expression-index plan
+[(3, 0, 61, 'SEARCH device USING INDEX ix_device_vendor (<expr>=?)')]
+-- ->> plan
+[(2, 0, 216, 'SCAN device')]
+matching Fanuc rows: 334
+verified devices: 1000

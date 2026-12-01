@@ -13,6 +13,9 @@ __pycache__/
 # Module 6a's generated CSV source for Parquet conversion
 Module06a/report_jobpart.csv
 
+# Module 6b's shelve files (the backend chooses the suffix)
+Module06b/sessions*
+
 # Local configuration and secrets
 .env
 .env.*

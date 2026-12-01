@@ -2,7 +2,7 @@ Here are all the reflections — one per teaching block or session, as your syll
 Make sure you plan some time on the day of the session
 to remember interesting points of the session.
 
-They will be named `ref01.md` to `refNN.md`.
+They will be named `ref01.md` to `refNN.md`; Module 6a and 6b use `ref06a.md` and `ref06b.md`.
 
 Use the [reflection template](TEMPLATE.md): copy it to a new `refNN.md`
 and answer the prompts there. The template includes the **AI-verification** question.
