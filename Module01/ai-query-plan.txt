@@ -1,0 +1,18 @@
+EXPLAIN QUERY PLAN
+(7, 0, 216, 'SCAN readings')
+(12, 0, 0, 'USE TEMP B-TREE FOR GROUP BY')
+(52, 0, 0, 'USE TEMP B-TREE FOR ORDER BY')
+
+Overnight spindle load
+('cnc-03', 60.43)
+('cnc-01', 60.37)
+('cnc-02', 60.36)
+
+Corrected strict-boundary result
+('cnc-03', 60.43)
+('cnc-01', 60.37)
+('cnc-02', 60.36)
+
+Rows exactly at 18:00:00: 6
+Rows strictly after 18:00:00: 43194
+Rows matched by incorrect LIKE '%18%': 18102

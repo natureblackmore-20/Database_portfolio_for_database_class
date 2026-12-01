@@ -1,0 +1,15 @@
+╭─────────┬──────╮
+│ machine │ peak │
+╞═════════╪══════╡
+│ cnc-01  │  1.2 │
+│ cnc-02  │  2.4 │
+╰─────────┴──────╯
+| machine | peak |
+|---------|------|
+| cnc-01  |  1.2 |
+| cnc-02  |  2.4 |
+INSERT INTO tab VALUES('cnc-01',1.2);
+INSERT INTO tab VALUES('cnc-02',2.4);
+INSERT INTO tab VALUES('cnc-01',1.2);
+INSERT INTO tab VALUES('cnc-02',2.4);
+INSERT INTO tab VALUES('cnc-01',0.9);

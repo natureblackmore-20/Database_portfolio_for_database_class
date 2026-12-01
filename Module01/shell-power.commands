@@ -1,0 +1,16 @@
+.mode box
+SELECT machine, max(vib) AS peak FROM reading GROUP BY machine ORDER BY machine;
+.mode json
+.output Module01/result.json
+SELECT machine, max(vib) AS peak FROM reading GROUP BY machine ORDER BY machine;
+.output stdout
+.mode markdown
+SELECT machine, max(vib) AS peak FROM reading GROUP BY machine ORDER BY machine;
+.mode insert
+SELECT machine, max(vib) AS peak FROM reading GROUP BY machine ORDER BY machine;
+.backup Module01/backup.sqlite3
+VACUUM INTO 'Module01/compact.sqlite3';
+ATTACH 'Module01/shell-tour.sqlite3' AS demo;
+SELECT * FROM demo.reading;
+DETACH demo;
+.quit

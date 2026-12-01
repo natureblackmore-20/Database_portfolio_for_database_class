@@ -1,0 +1,15 @@
+
+Readings per machine (77.330 ms)
+cnc-01: 57600
+cnc-02: 57600
+cnc-03: 57600
+
+Peak vibration per machine (60.679 ms)
+cnc-01: 2.398
+cnc-02: 3.168
+cnc-03: 2.55
+
+Readings above the 2.0 mm/s alarm (14.746 ms)
+11714
+
+Database size: 10,526,720 bytes

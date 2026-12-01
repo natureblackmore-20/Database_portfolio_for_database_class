@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS readings;
+CREATE TABLE readings(
+    ts TEXT,
+    machine TEXT,
+    temp_c REAL,
+    vib_rms REAL,
+    spindle_load REAL
+);
+.mode csv
+.import --skip 1 Module01/telemetry.csv readings
+.mode column
+.headers on
+SELECT COUNT(*) AS imported_rows FROM readings;
+.quit
