@@ -1,0 +1,5 @@
+snappy_bytes=2403552
+zstd_bytes=1410910
+source_codec=['SNAPPY']
+zstd_codec=['ZSTD']
+dashboard_median_ms: snappy=22.861 zstd=22.371

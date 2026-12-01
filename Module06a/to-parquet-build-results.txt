@@ -1,0 +1,3 @@
+parquet rows: 2000000
+parquet checksum: 21000000.00
+parquet bytes: 2403552

@@ -1,0 +1,4 @@
+Existing artifact:
+parquet rows: 2000000 parquet checksum: 21000000.00 parquet bytes: 2462920 existing output verified; not overwritten
+Fresh temporary conversion:
+parquet rows: 2000000 parquet checksum: 21000000.00 parquet bytes: 2403552

@@ -10,6 +10,9 @@ __pycache__/
 *.duckdb
 *.parquet
 
+# Module 6a's generated CSV source for Parquet conversion
+Module06a/report_jobpart.csv
+
 # Local configuration and secrets
 .env
 .env.*

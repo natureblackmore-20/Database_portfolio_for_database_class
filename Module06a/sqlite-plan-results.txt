@@ -1,0 +1,3 @@
+QUERY PLAN
+|--SCAN report_history
+`--USE TEMP B-TREE FOR GROUP BY

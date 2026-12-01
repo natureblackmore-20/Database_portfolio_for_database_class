@@ -1,0 +1,4 @@
+sqlite single statements: insert_median_ms=1.0 insert_spread_ms=0.9-1.1 lookup_median_ms=1.3 lookup_spread_ms=1.1-1.3
+sqlite executemany: insert_median_ms=0.5 insert_spread_ms=0.5-0.6 lookup_median_ms=1.3 lookup_spread_ms=1.1-1.4
+duckdb single statements: insert_median_ms=686.3 insert_spread_ms=676.8-695.2 lookup_median_ms=481.9 lookup_spread_ms=459.8-501.2
+duckdb executemany: insert_median_ms=402.2 insert_spread_ms=389.1-430.0 lookup_median_ms=480.2 lookup_spread_ms=466.7-483.5

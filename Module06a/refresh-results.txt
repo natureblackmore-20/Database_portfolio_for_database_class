@@ -1,0 +1,4 @@
+Run 1:
+sqlite_rows=2000000 parquet_rows=2000000 sqlite_checksum=21000000.00 parquet_checksum=21000000.00 parquet_bytes=2462920 elapsed_ms=4998.2 check=ok
+Run 2:
+sqlite_rows=2000000 parquet_rows=2000000 sqlite_checksum=21000000.00 parquet_checksum=21000000.00 parquet_bytes=2462920 elapsed_ms=5009.4 check=ok

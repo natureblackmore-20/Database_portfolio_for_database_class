@@ -1,0 +1,4 @@
+Fresh staging build:
+history rows: 2000000 history checksum: 21000000.00 csv bytes: 10801002
+SQLite verification:
+2000000|21000000.0|2026-01-01|2028-06-27
